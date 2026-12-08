@@ -63,3 +63,30 @@ jobs:
           name: postman-test-results
           path: reports/postman.xml
           if-no-files-found: error
+
+  load-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          cache: pip
+      - name: Install isolated load dependencies
+        run: python -m pip install -r requirements-performance.txt
+      - name: Verify the full synthetic CRUD workload and database integrity
+        run: python scripts/run_load.py --users 3 --seconds 10 --output-dir reports/load-smoke
+      - name: Publish measured load evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolated-load-smoke
+          path: |
+            reports/load-smoke/load-summary.json
+            reports/load-smoke/*_stats.csv
+            reports/load-smoke/*_failures.csv
+            reports/load-smoke/*_exceptions.csv
+            reports/load-smoke/*_stats_history.csv
+            reports/load-smoke/*.html
+          if-no-files-found: error

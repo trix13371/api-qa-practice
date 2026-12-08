@@ -1,0 +1,79 @@
+{
+  "captured_at_utc": "2026-12-08T15:56:22.688216+00:00",
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "flask": "3.1.3",
+    "sqlite": "3.50.4",
+    "locust": "2.48.0"
+  },
+  "server": "isolated threaded Werkzeug development server, loopback only",
+  "model": "closed loop, unique user accounts, CRUD and filtered read, 0.1-0.3s think time",
+  "timings_are_production_sla": false,
+  "profiles": [
+    {
+      "users": 1,
+      "configured_seconds_including_ramp_up": 30,
+      "wall_seconds_including_process_startup": 30.76,
+      "locust_exit_code": 0,
+      "requests": 710,
+      "failures": 0,
+      "requests_per_second": 23.975366676386844,
+      "p95_ms": 13.0,
+      "p99_ms": 72.0,
+      "mean_ms": 7.19884985961138,
+      "integrity": {
+        "sqlite_integrity": "ok",
+        "foreign_key_errors": 0,
+        "users": 1,
+        "sessions": 1,
+        "remaining_tasks": 0
+      },
+      "all_workload_steps_observed": true,
+      "functional_validity": "passed"
+    },
+    {
+      "users": 5,
+      "configured_seconds_including_ramp_up": 30,
+      "wall_seconds_including_process_startup": 30.76,
+      "locust_exit_code": 0,
+      "requests": 3202,
+      "failures": 0,
+      "requests_per_second": 107.64089709907181,
+      "p95_ms": 52.0,
+      "p99_ms": 100.0,
+      "mean_ms": 12.463975983722307,
+      "integrity": {
+        "sqlite_integrity": "ok",
+        "foreign_key_errors": 0,
+        "users": 5,
+        "sessions": 5,
+        "remaining_tasks": 0
+      },
+      "all_workload_steps_observed": true,
+      "functional_validity": "passed"
+    },
+    {
+      "users": 10,
+      "configured_seconds_including_ramp_up": 30,
+      "wall_seconds_including_process_startup": 30.8,
+      "locust_exit_code": 0,
+      "requests": 4790,
+      "failures": 0,
+      "requests_per_second": 161.41332810551688,
+      "p95_ms": 130.0,
+      "p99_ms": 270.0,
+      "mean_ms": 27.24322968643569,
+      "integrity": {
+        "sqlite_integrity": "ok",
+        "foreign_key_errors": 0,
+        "users": 10,
+        "sessions": 10,
+        "remaining_tasks": 0
+      },
+      "all_workload_steps_observed": true,
+      "functional_validity": "passed"
+    }
+  ]
+}
