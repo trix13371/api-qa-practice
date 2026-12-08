@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qa-portfolio:task-api:v2:responses",
+  "$defs": {
+    "Task": {
+      "type": "object", "required": ["id", "title", "completed"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "title": {"type": "string", "minLength": 1, "maxLength": 100, "pattern": "\\S", "not": {"pattern": "\\u0000"}},
+        "completed": {"type": "boolean"}
+      }
+    },
+    "TaskList": {"type": "array", "items": {"$ref": "#/$defs/Task"}},
+    "User": {
+      "type": "object", "required": ["id", "username"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "username": {"type": "string", "pattern": "^[A-Za-z0-9_]{3,32}$"}
+      }
+    },
+    "Login": {
+      "type": "object", "required": ["access_token", "token_type", "expires_in"], "additionalProperties": false,
+      "properties": {
+        "access_token": {"type": "string", "minLength": 1},
+        "token_type": {"const": "Bearer"},
+        "expires_in": {"type": "integer", "const": 3600}
+      }
+    },
+    "Error": {
+      "type": "object", "required": ["error"], "additionalProperties": false,
+      "properties": {"error": {"type": "string", "minLength": 1}}
+    },
+    "Health": {
+      "type": "object", "required": ["status"], "additionalProperties": false,
+      "properties": {"status": {"const": "ok"}}
+    },
+    "RequestId": {"type": "string", "format": "uuid"}
+  }
+}
